@@ -1,0 +1,115 @@
+═══════════════════════════════════════════════════════════════
+  FREE CRICKET IMAGES - QUICK ACCESS LINKS
+═══════════════════════════════════════════════════════════════
+
+🎯 BEST WEBSITES FOR FREE CRICKET IMAGES:
+
+1. PEXELS (Recommended - Completely Free)
+   https://www.pexels.com/search/cricket/
+   https://www.pexels.com/search/cricket%20player/
+   https://www.pexels.com/search/cricket%20stadium/
+   https://www.pexels.com/search/sports/
+
+2. UNSPLASH (High Quality - Free)
+   https://unsplash.com/s/photos/cricket
+   https://unsplash.com/s/photos/cricket-player
+   https://unsplash.com/s/photos/cricket-stadium
+   https://unsplash.com/s/photos/cricket-match
+
+3. PIXABAY (Free Images)
+   https://pixabay.com/images/search/cricket/
+   https://pixabay.com/images/search/cricket%20player/
+
+═══════════════════════════════════════════════════════════════
+  SPECIFIC IMAGES FOR YOUR WEBSITE
+═══════════════════════════════════════════════════════════════
+
+📸 HERO SECTION IMAGE:
+   https://www.pexels.com/search/cricket%20player/
+   https://unsplash.com/s/photos/cricket-player-batting
+   Search: "cricket player batting" or "cricket action"
+   Save as: hero-cricket.jpg
+
+📸 WELCOME SECTION IMAGE:
+   https://www.pexels.com/search/cricket%20match/
+   https://unsplash.com/s/photos/cricket-match
+   Search: "cricket match" or "cricket game"
+   Save as: cricket-main.jpg
+
+📸 CUSTOMER SUPPORT IMAGE:
+   https://www.pexels.com/search/customer%20service/
+   https://unsplash.com/s/photos/customer-support
+   Search: "customer service" or "support team"
+   Save as: customer-support.jpg
+
+📸 BETTING PREDICTIONS IMAGE:
+   https://www.pexels.com/search/analytics/
+   https://unsplash.com/s/photos/analytics
+   Search: "analytics" or "data chart"
+   Save as: betting-predictions.jpg
+
+📸 GALLERY IMAGE 1:
+   https://www.pexels.com/search/cricket/
+   https://unsplash.com/s/photos/cricket-action
+   Search: "cricket action" or "cricket celebration"
+   Save as: cricket-1.jpg
+
+📸 GALLERY IMAGE 2:
+   https://www.pexels.com/search/cricket%20stadium/
+   https://unsplash.com/s/photos/cricket-stadium
+   Search: "cricket stadium" or "cricket field"
+   Save as: cricket-2.jpg
+
+═══════════════════════════════════════════════════════════════
+  HOW TO DOWNLOAD
+═══════════════════════════════════════════════════════════════
+
+1. Click on any link above
+2. Browse through the images
+3. Click on an image you like
+4. Click the "Download" button (it's FREE)
+5. Choose "Large" or "Original" size
+6. Save the image to: client/public/images/
+7. Rename it according to the list above
+
+═══════════════════════════════════════════════════════════════
+  QUICK START
+═══════════════════════════════════════════════════════════════
+
+Step 1: Open this link in your browser:
+        https://www.pexels.com/search/cricket/
+
+Step 2: Download 5-6 cricket images
+
+Step 3: Save them to:
+        C:\Users\ashwa\Desktop\freelance\client\public\images\
+
+Step 4: Rename them:
+        - hero-cricket.jpg
+        - cricket-main.jpg
+        - customer-support.jpg
+        - betting-predictions.jpg
+        - cricket-1.jpg
+        - cricket-2.jpg
+
+Step 5: Update App.js to use the images
+        (Uncomment the image tags in App.js)
+
+═══════════════════════════════════════════════════════════════
+  TIPS
+═══════════════════════════════════════════════════════════════
+
+✅ All images are FREE to use (no payment required)
+✅ No attribution required for Pexels, Unsplash, Pixabay
+✅ Download high-resolution images for best quality
+✅ Optimize images after downloading (use TinyPNG.com)
+✅ Use JPG format for photos (smaller file size)
+✅ Recommended size: 1200x800px or larger
+
+═══════════════════════════════════════════════════════════════
+
+For detailed instructions, see: IMAGE_SETUP_GUIDE.md
+For quick download guide, see: QUICK_IMAGE_DOWNLOAD.md
+
+═══════════════════════════════════════════════════════════════
+

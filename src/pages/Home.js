@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import '../App.css';
 
-// Import images from src/images folder
 import heroImage from '../images/hero-cricket.jpg';
 import cricketMain from '../images/cricket-main.jpg';
 import customerSupportImg from '../images/customer-support.jpg';
@@ -15,13 +14,11 @@ function Home() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    // Initial zoom animation on load
     setIsVisible(true);
 
-    // Enhanced Intersection Observer for scroll animations - triggers earlier and more frequently
     const observerOptions = {
-      threshold: [0, 0.1, 0.2, 0.3, 0.5, 0.7, 1.0],
-      rootMargin: '0px 0px -100px 0px'
+      threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
+      rootMargin: '0px 0px -120px 0px'
     };
 
     const observerCallback = (entries) => {
@@ -29,15 +26,13 @@ function Home() {
         if (entry.isIntersecting) {
           entry.target.classList.add('animate-in');
           entry.target.classList.add('zoom-in-animate');
-          
-          // Add more dramatic animations based on scroll position
           const ratio = entry.intersectionRatio;
-          if (ratio > 0.5) {
-            entry.target.style.transform = 'scale(1) translateY(0)';
+          if (ratio > 0.6) {
             entry.target.style.opacity = '1';
+            entry.target.style.transform = 'scale(1) translateY(0)';
           } else if (ratio > 0.3) {
-            entry.target.style.transform = 'scale(0.95) translateY(10px)';
-            entry.target.style.opacity = '0.8';
+            entry.target.style.opacity = '0.85';
+            entry.target.style.transform = 'scale(0.97) translateY(10px)';
           }
         }
       });
@@ -45,109 +40,60 @@ function Home() {
 
     const observer = new IntersectionObserver(observerCallback, observerOptions);
 
-    // Observe all sections and elements after a small delay
     const timeoutId = setTimeout(() => {
       sectionsRef.current.forEach(section => {
-        if (section) {
-          observer.observe(section);
-        }
+        if (section) observer.observe(section);
       });
 
-      // Enhanced animations for service cards with scroll parallax
-      const serviceCards = document.querySelectorAll('.service-card');
-      serviceCards.forEach((card, index) => {
-        card.style.animationDelay = `${index * 0.15}s`;
-        observer.observe(card);
-      });
-
-      // Enhanced animations for contact cards
-      const contactCards = document.querySelectorAll('.contact-card');
-      contactCards.forEach((card, index) => {
+      const cards = document.querySelectorAll('.service-card, .contact-card, .feature-item, .stat-item');
+      cards.forEach((card, index) => {
         card.style.animationDelay = `${index * 0.1}s`;
         observer.observe(card);
       });
 
-      // Enhanced zoom animations for images with parallax
-      const images = document.querySelectorAll('.zoom-image');
+      const images = document.querySelectorAll('.zoom-image, .main-image, .service-img, .gallery-img');
       images.forEach((img, index) => {
-        img.style.animationDelay = `${index * 0.2}s`;
+        img.style.animationDelay = `${index * 0.15}s`;
         img.classList.add('zoom-in-out');
         observer.observe(img);
       });
+    }, 120);
 
-      // Add scroll animations to feature items
-      const featureItems = document.querySelectorAll('.feature-item');
-      featureItems.forEach((item, index) => {
-        item.style.animationDelay = `${index * 0.1}s`;
-        observer.observe(item);
-      });
-
-      // Add scroll animations to stat items
-      const statItems = document.querySelectorAll('.stat-item');
-      statItems.forEach((item, index) => {
-        item.style.animationDelay = `${index * 0.1}s`;
-        observer.observe(item);
-      });
-    }, 100);
-
-    // Enhanced scroll-based animations with parallax effects
     const handleScroll = () => {
       const scrolled = window.pageYOffset;
       const windowHeight = window.innerHeight;
-      
-      // Hero parallax with more dramatic effect
+
       if (heroRef.current) {
-        const rate = scrolled * 0.8;
-        const zoom = 1 + (scrolled / 600);
-        const opacity = Math.max(0, 1 - scrolled / 400);
-        
-        heroRef.current.style.transform = `translate3d(0, ${rate}px, 0) scale(${Math.min(zoom, 1.3)})`;
+        const rate = scrolled * 0.65;
+        const zoom = 1 + (scrolled / 700);
+        const opacity = Math.max(0, 1 - scrolled / 350);
+        heroRef.current.style.transform = `translate3d(0, ${rate}px, 0) scale(${Math.min(zoom, 1.35)})`;
         heroRef.current.style.opacity = opacity;
       }
 
-      // Parallax effect for sections
-      const sections = document.querySelectorAll('.fade-in-section');
-      sections.forEach((section, index) => {
+      const parallaxSections = document.querySelectorAll('.fade-in-section');
+      parallaxSections.forEach((section, index) => {
         const rect = section.getBoundingClientRect();
         const elementTop = rect.top;
         const elementVisible = windowHeight - elementTop;
-        
         if (elementVisible > 0) {
-          const parallaxSpeed = 0.3 + (index * 0.1);
-          const translateY = (windowHeight - elementTop) * parallaxSpeed;
-          section.style.transform = `translate3d(0, ${translateY * 0.1}px, 0)`;
+          const translateY = (windowHeight - elementTop) * (0.12 + index * 0.02);
+          section.style.transform = `translate3d(0, ${translateY * 0.05}px, 0)`;
         }
       });
 
-      // Parallax for images
       const parallaxImages = document.querySelectorAll('.zoom-image, .main-image, .service-img, .gallery-img');
       parallaxImages.forEach((img, index) => {
         const rect = img.getBoundingClientRect();
         const elementTop = rect.top;
         const elementVisible = windowHeight - elementTop;
-        
-        if (elementVisible > -100 && elementVisible < windowHeight + 100) {
-          const parallaxSpeed = 0.5 + (index % 3) * 0.2;
-          const translateY = (windowHeight - elementTop) * parallaxSpeed * 0.1;
-          img.style.transform = `translate3d(0, ${translateY}px, 0) scale(1.05)`;
-        }
-      });
-
-      // Scale cards on scroll
-      const cards = document.querySelectorAll('.service-card, .contact-card, .feature-item');
-      cards.forEach((card) => {
-        const rect = card.getBoundingClientRect();
-        const elementTop = rect.top;
-        const elementVisible = windowHeight - elementTop;
-        
-        if (elementVisible > 0 && elementVisible < windowHeight) {
-          const scale = 1 + (elementVisible / windowHeight) * 0.05;
-          card.style.transform = `scale(${Math.min(scale, 1.05)}) translateY(${(windowHeight - elementVisible) * 0.1}px)`;
+        if (elementVisible > -120 && elementVisible < windowHeight + 120) {
+          const translateY = (windowHeight - elementTop) * (0.08 + (index % 3) * 0.03);
+          img.style.transform = `translate3d(0, ${translateY}px, 0) scale(1.04)`;
         }
       });
     };
 
-    // Throttle scroll for better performance
     let ticking = false;
     const optimizedScroll = () => {
       if (!ticking) {
@@ -161,8 +107,6 @@ function Home() {
 
     window.addEventListener('scroll', optimizedScroll, { passive: true });
     window.addEventListener('resize', optimizedScroll, { passive: true });
-
-    // Initial call
     handleScroll();
 
     return () => {
@@ -175,205 +119,184 @@ function Home() {
 
   return (
     <main className="main-content">
-      {/* Hero Section */}
-      <section id="home" className={`hero ${isVisible ? 'zoom-in' : ''}`} ref={el => (sectionsRef.current[0] = el)}>
+      <section
+        id="home"
+        className={`hero ${isVisible ? 'zoom-in' : ''}`}
+        ref={el => (sectionsRef.current[0] = el)}
+      >
         <div className="hero-background-animation"></div>
         <div className="hero-content">
-          <h1 className={`hero-title ${isVisible ? 'zoom-in-text' : ''}`}>Welcome to Crexbet99</h1>
-          <p className={`hero-subtitle ${isVisible ? 'zoom-in-text-delay' : ''}`}>Get your ID now, message us on WhatsApp for 24 x 7 superfast services</p>
-          <a href="/get-id" className={`hero-cta shimmer-button ${isVisible ? 'zoom-in-button' : ''}`}>Get New Crexbet99 ID</a>
+          <h1 className={`hero-title ${isVisible ? 'zoom-in-text' : ''}`}>Prime Betting Intelligence</h1>
+          <p className={`hero-subtitle ${isVisible ? 'zoom-in-text-delay' : ''}`}>
+            Advanced odds insights, pro-level analytics, and instant Crexbet99 betting IDs. Build your edge with live strategy updates.
+          </p>
+          <a href="/get-id" className={`hero-cta shimmer-button ${isVisible ? 'zoom-in-button' : ''}`}>
+            Activate Betting Access
+          </a>
         </div>
         <div className="hero-image" ref={heroRef}>
-          <img 
-            src={heroImage} 
-            alt="Cricket" 
-            className="hero-img floating zoom-image" 
+          <img
+            src={heroImage}
+            alt="Cricket"
+            className="hero-img floating zoom-image"
             loading="eager"
             decoding="async"
           />
         </div>
       </section>
 
-      {/* Welcome Section */}
       <section className="welcome-section fade-in-section" ref={el => (sectionsRef.current[1] = el)}>
         <div className="container">
-          <h2 className="section-title zoom-in-title">Welcome to Crexbet99</h2>
-          <p className="section-text zoom-in-text-content">At Crexbet99, we provide exceptional online cricket betting predictions and customer care to enhance your gaming experience at crexbet99.com. Join thousands of satisfied users who trust us for accurate predictions, secure transactions, and round-the-clock support.</p>
+          <h2 className="section-title zoom-in-title">Elite Betting Experience</h2>
+          <p className="section-text zoom-in-text-content">
+            Tap into pro-grade data, live betting signals, and a 24/7 trading desk built for Crexbet99 punters. Advanced models track odds swings,
+            injury reports, and player momentum in real time.
+          </p>
+
           <div className="features-grid">
             <div className="feature-item zoom-in-feature">
               <div className="feature-icon">⚡</div>
-              <h3>Lightning Fast</h3>
-              <p>Get your ID instantly and start betting within minutes</p>
+              <h3>Instant Activation</h3>
+              <p>Deploy your betting ID in seconds with streamlined KYC and automated account ignition.</p>
             </div>
             <div className="feature-item zoom-in-feature">
-              <div className="feature-icon">🔒</div>
-              <h3>100% Secure</h3>
-              <p>Your data and transactions are protected with bank-level security</p>
+              <div className="feature-icon">📈</div>
+              <h3>Live Market Pulse</h3>
+              <p>Monitor sharp odds movement and liquidity spikes with our live trading radar.</p>
             </div>
             <div className="feature-item zoom-in-feature">
-              <div className="feature-icon">🎯</div>
-              <h3>Expert Predictions</h3>
-              <p>Get accurate betting predictions from our expert analysts</p>
+              <div className="feature-icon">🧠</div>
+              <h3>AI Betting Suite</h3>
+              <p>Adaptive algorithms project line value and suggest multi-leg parlays on the fly.</p>
             </div>
             <div className="feature-item zoom-in-feature">
-              <div className="feature-icon">💎</div>
-              <h3>Premium Support</h3>
-              <p>24/7 customer support via WhatsApp, email, and phone</p>
+              <div className="feature-icon">🛡️</div>
+              <h3>Secure Signals</h3>
+              <p>Bank-level encryption, bankroll management dashboards, and 24/7 fraud monitoring.</p>
             </div>
           </div>
+
           <div className="cricket-image-placeholder">
-            <img 
-              src={cricketMain} 
-              alt="Cricket" 
-              className="main-image slide-in-left zoom-image" 
+            <img
+              src={cricketMain}
+              alt="Cricket"
+              className="main-image slide-in-left zoom-image"
               loading="lazy"
               decoding="async"
             />
           </div>
-          <a href="/get-id" className="cta-button zoom-in-button-delay">Get New Crexbet99 ID</a>
+
+          <a href="/get-id" className="cta-button zoom-in-button-delay">
+            Launch Betting Console
+          </a>
         </div>
       </section>
 
-      {/* Services Section */}
       <section className="services-section fade-in-section" ref={el => (sectionsRef.current[2] = el)}>
         <div className="container">
-          <h2 className="section-title zoom-in-title">Exclusive Betting Services</h2>
-          <p className="section-subtitle zoom-in-text-content">Explore premier online cricket betting and expert predictions at crexbet99 for an exciting experience. We offer comprehensive betting solutions tailored to your needs.</p>
+          <h2 className="section-title zoom-in-title">Pro Tools & Coverage</h2>
+          <p className="section-subtitle zoom-in-text-content">
+            Steer every session with verified Crexbet99 traders. We craft high-performance slips for cricket, IPL specials, and global exchanges.
+          </p>
 
           <div className="services-grid">
             <div className="service-card card-hover zoom-in-card">
-              <div className="service-icon">📞</div>
-              <h3>24/7 Customer Support</h3>
-              <p>Our dedicated team is available round the clock to assist you with all inquiries regarding betting and services. Get instant help via WhatsApp, email, or phone.</p>
+              <div className="service-icon">🎯</div>
+              <h3>Precision Market Calls</h3>
+              <p>Daily projections, beat-the-closer alerts, and multi-parameter odds modelling tailored for Crexbet99 punters.</p>
               <ul className="service-features">
-                <li>✓ Instant Response</li>
-                <li>✓ Multi-language Support</li>
-                <li>✓ Expert Assistance</li>
+                <li>Live line tracking</li>
+                <li>Edge probability charts</li>
+                <li>Custom stake plans</li>
               </ul>
               <div className="service-image">
-                <img 
-                  src={customerSupportImg} 
-                  alt="Customer Support" 
-                  className="service-img zoom-image" 
-                  loading="lazy"
-                  decoding="async"
-                />
+                <img src={bettingPredictionsImg} alt="Betting Predictions" className="service-img zoom-image" loading="lazy" decoding="async" />
               </div>
             </div>
 
             <div className="service-card card-hover zoom-in-card">
-              <div className="service-icon">🎯</div>
-              <h3>Expert Betting Predictions</h3>
-              <p>Access expert predictions designed to enhance your online cricket betting and increase your chances of winning. Our analysts use advanced algorithms and match analysis.</p>
+              <div className="service-icon">📞</div>
+              <h3>Priority Trading Desk</h3>
+              <p>Dedicated Crexbet99 deal team routes ID upgrades, limit boosts, and emergency hedge moves around the clock.</p>
               <ul className="service-features">
-                <li>✓ Data-Driven Analysis</li>
-                <li>✓ High Success Rate</li>
-                <li>✓ Real-time Updates</li>
+                <li>Instant WhatsApp desk</li>
+                <li>Limit extension support</li>
+                <li>Cash-out & hedge strategies</li>
               </ul>
               <div className="service-image">
-                <img 
-                  src={bettingPredictionsImg} 
-                  alt="Betting Predictions" 
-                  className="service-img zoom-image" 
-                  loading="lazy"
-                  decoding="async"
-                />
+                <img src={customerSupportImg} alt="Customer Support" className="service-img zoom-image" loading="lazy" decoding="async" />
               </div>
             </div>
 
             <div className="service-card card-hover zoom-in-card">
               <div className="service-icon">🏆</div>
-              <h3>IPL Special Services</h3>
-              <p>Get specialized IPL betting predictions, live match updates, and exclusive offers during the IPL season. Don't miss out on the biggest cricket tournament.</p>
+              <h3>IPL Command Center</h3>
+              <p>Exclusive futures dashboards, live session overlays, and player performance blueprints for every IPL fixture.</p>
               <ul className="service-features">
-                <li>✓ Match Predictions</li>
-                <li>✓ Live Score Updates</li>
-                <li>✓ Special Bonuses</li>
+                <li>In-play momentum feed</li>
+                <li>Player prop heat-maps</li>
+                <li>Premium contest offers</li>
               </ul>
-              <div className="service-image">
-                <img 
-                  src={customerSupportImg} 
-                  alt="Customer Support" 
-                  className="service-img zoom-image" 
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
+              <a href="/ipl" className="service-link">Explore IPL intel →</a>
             </div>
-          </div>
-
-          <div className="join-section">
-            <h3>Join crexbet99 today!</h3>
-            <a href="/get-id" className="cta-button">Get started now!</a>
           </div>
 
           <div className="stats-section zoom-in-stats">
             <div className="stat-item">
-              <div className="stat-number">50K+</div>
-              <div className="stat-label">Active Users</div>
+              <div className="stat-number">72K+</div>
+              <div className="stat-label">Active Bettors</div>
             </div>
             <div className="stat-item">
-              <div className="stat-number">95%</div>
-              <div className="stat-label">Success Rate</div>
+              <div className="stat-number">91%</div>
+              <div className="stat-label">Signal Accuracy</div>
             </div>
             <div className="stat-item">
               <div className="stat-number">24/7</div>
-              <div className="stat-label">Support Available</div>
+              <div className="stat-label">Trading Coverage</div>
             </div>
             <div className="stat-item">
-              <div className="stat-number">100%</div>
-              <div className="stat-label">Secure Platform</div>
+              <div className="stat-number">15ms</div>
+              <div className="stat-label">Odds Refresh</div>
             </div>
           </div>
 
           <div className="cricket-gallery">
             <div className="gallery-item zoom-on-hover">
-              <img 
-                src={galleryImage1} 
-                alt="Cricket Match" 
-                className="gallery-img zoom-image" 
-                loading="lazy"
-                decoding="async"
-              />
+              <img src={galleryImage1} alt="Cricket Match" className="gallery-img zoom-image" loading="lazy" decoding="async" />
             </div>
             <div className="gallery-item zoom-on-hover">
-              <img 
-                src={galleryImage2} 
-                alt="Cricket Match" 
-                className="gallery-img zoom-image" 
-                loading="lazy"
-                decoding="async"
-              />
+              <img src={galleryImage2} alt="Cricket Match" className="gallery-img zoom-image" loading="lazy" decoding="async" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Contact Section */}
       <section id="customer-care" className="contact-section fade-in-section" ref={el => (sectionsRef.current[3] = el)}>
         <div className="container">
-          <h2 className="section-title zoom-in-title">Contact Us</h2>
-          <p className="section-text zoom-in-text-content">Reach out for support on cricket betting and customer care. Our team is ready to assist you with any questions or concerns.</p>
+          <h2 className="section-title zoom-in-title">Signal Support Pods</h2>
+          <p className="section-text zoom-in-text-content">
+            Slot into our elite Crexbet99 operations bridge. Contact trading desks, request VIP IDs, or deploy custom bankroll strategies any time.
+          </p>
 
           <div className="contact-info">
             <div className="contact-card card-float zoom-in-card">
               <div className="contact-icon">🌐</div>
-              <h4>Crexbet99 Online Cricket ID</h4>
-              <p>Visit <strong>crexbet99.com</strong> for online cricket betting tips, predictions, and exclusive offers.</p>
-              <a href="/get-id" className="contact-action-link">Get Your ID Now</a>
+              <h4>Crexbet99 Pro Suite</h4>
+              <p>Access real-time dashboards, contest trackers, and bankroll audits via our secure web cockpit.</p>
+              <a href="/get-id" className="contact-action-link">Upgrade ID →</a>
             </div>
             <div className="contact-card card-float zoom-in-card">
               <div className="contact-icon">💬</div>
-              <h4>Crexbet99 WhatsApp Number</h4>
-              <p>Get instant support via WhatsApp. Our team responds within minutes.</p>
+              <h4>Rapid WhatsApp Desk</h4>
+              <p>Trigger live chat with a Crexbet99 trader for slip diagnostics, hedging moves, or last-second lines.</p>
               <a href="https://wa.me/1234567890" className="whatsapp-link" target="_blank" rel="noopener noreferrer">
-                Contact on WhatsApp
+                Connect in Seconds
               </a>
             </div>
             <div className="contact-card card-float zoom-in-card">
               <div className="contact-icon">📞</div>
-              <h4>Crexbet99 Customer Care Number</h4>
-              <p>Available 24/7 for your support. Call us anytime for assistance.</p>
+              <h4>Priority Call Line</h4>
+              <p>Run play-by-play with our analysts. Execute hedges, request higher exposure, or sync upcoming contests.</p>
               <p className="contact-phone">+91-1234567890</p>
             </div>
           </div>
@@ -381,7 +304,7 @@ function Home() {
           <div className="contact-form">
             <form className="form-animated">
               <input type="email" placeholder="Enter your email address" required className="input-animated" />
-              <button type="submit" className="submit-button">Submit your request now</button>
+              <button type="submit" className="submit-button">Request Trading Signal</button>
             </form>
           </div>
         </div>

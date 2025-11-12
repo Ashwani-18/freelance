@@ -1,13 +1,61 @@
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-bg-dark: #020617;
+  --color-bg: #0b1536;
+  --color-surface: #111d4d;
+  --color-surface-soft: #16255e;
+  --color-surface-light: #1b2f70;
+  --color-accent: #00d1ff;
+  --color-accent-strong: #00b4d8;
+  --color-accent-soft: rgba(0, 209, 255, 0.14);
+  --color-accent-alt: #4f46e5;
+  --color-text: #f1f5ff;
+  --color-text-muted: #a8b8e8;
+  --color-border: rgba(0, 209, 255, 0.25);
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+    'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+  color: var(--color-text);
+  background:
+    radial-gradient(circle at top, rgba(76, 201, 240, 0.25) 0%, transparent 55%),
+    radial-gradient(circle at 20% 120%, rgba(79, 70, 229, 0.18) 0%, transparent 55%),
+    linear-gradient(180deg, var(--color-bg-dark) 0%, var(--color-bg) 100%);
+  overflow-x: hidden;
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: 'JetBrains Mono', 'Fira Code', Menlo, Monaco, Consolas,
+    'Courier New', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
